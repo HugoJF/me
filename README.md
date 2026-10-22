@@ -1,38 +1,29 @@
-# ME
+# me
 
-Personal website built with Next.js, React, and Tailwind CSS.
+Personal homepage for [hugo.dev.br](https://hugo.dev.br). Next.js 16 (App Router), React 19 and Tailwind CSS 4, hosted on Vercel.
 
-## Overview
+## Run
 
-- Type: `minor-project`
-- Stack: `TypeScript, React, Next.js`
-- Visibility: `Public`
-- Source: `Original repository`
-- Last commit: `2025-06-25`
-- Status: Active/maintained as available.
-
-## Requirements
-
-- Node.js 18+
-- npm
-
-## Getting Started
-
-1. Clone the repository.
-2. Install dependencies:
-
-```bash
-npm install
-```
-3. Start development server:
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-## Notes
+`npm run build` and `npm run lint` must pass before deploying.
 
-- This README was refreshed to provide a practical project baseline.
-- Update setup commands if your workflow differs from the defaults above.
+## Content
 
-_Generated on 2026-02-26._
+| What | Where |
+|---|---|
+| Projects, tags, featured tiles | `content/projects.ts` |
+| Stack logos | `content/techs.ts` |
+| Work, education, papers, medals, nav links | `content/*.ts` |
+| Tech logos, project screenshots | `public/logos/`, `public/projects/` |
+
+The CallAdmin Middleware screenshot is a recreation of its UI with made-up data; the demo frame is a Valve CS2 store screenshot.
+
+## Brewing data
+
+- The "In the brewery" card reads `GET https://brejas.hugo.dev.br/api/batches`, Brejas's saved public batch list. That endpoint never calls Brewfather.
+- The page is static and revalidates once a day, so production makes at most one Brejas call per day.
+- A failed Brejas fetch fails the build or keeps the previous page on revalidation.

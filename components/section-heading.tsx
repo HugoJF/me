@@ -1,16 +1,15 @@
-import React from "react";
-import clsx from "clsx";
+import type { ReactNode } from 'react'
 
-interface Props {
-    title: string;
-    children?: React.ReactNode;
-    className?: string;
+interface SectionHeadingProps {
+  title: string
+  children?: ReactNode
 }
 
-const SectionHeading: React.FC<Props> = ({title, className,children}) => {
-    return <div className={className}>
-        <h2 className="text-3xl font-semibold">{title}</h2>
-        <p className="text-gray-700 dark:text-gray-300">{children}</p>
+export function SectionHeading({ title, children }: SectionHeadingProps) {
+  return (
+    <div className="flex max-w-2xl flex-col gap-3">
+      <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+      {children && <p className="text-lg text-muted">{children}</p>}
     </div>
+  )
 }
-export default SectionHeading;

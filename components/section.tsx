@@ -1,23 +1,17 @@
-import React, {useState} from "react";
-import clsx from "clsx";
+import type { ReactNode } from 'react'
+import { cn } from '@/lib/cn'
 
-interface Props {
-    dark?: boolean;
-    sectionClassName?: string;
-    className?: string;
-    children: React.ReactNode;
+interface SectionProps {
+  id?: string
+  band?: boolean
+  className?: string
+  children: ReactNode
 }
 
-const Section: React.FC<Props> = ({dark = false, sectionClassName, className, children}) => {
-    return <section
-        className={clsx({dark})}
-    >
-        <div
-            className={clsx('py-12 px-4 text-gray-900 dark:text-gray-100 bg-gray-100 dark:bg-gray-900', sectionClassName)}>
-            <div className={clsx('container mx-auto gap-8', className)}>
-                {children}
-            </div>
-        </div>
+export function Section({ id, band = false, className, children }: SectionProps) {
+  return (
+    <section id={id} className={cn('scroll-mt-14 px-4 py-14 sm:px-6 sm:py-20 lg:py-28', { 'bg-band': band })}>
+      <div className={cn('mx-auto max-w-page', className)}>{children}</div>
     </section>
+  )
 }
-export default Section;
