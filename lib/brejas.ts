@@ -11,15 +11,12 @@ interface BrejasBatch {
   _id: string
   status: BatchStatus
   brewDate: number
-  fermentationStartDate: number
   bottlingDate: number
   recipe: {
     name: string
     style: { name: string }
     abv: number
     ibu: number
-    og: number
-    fg: number
     color: number
   }
 }
@@ -30,17 +27,11 @@ export interface Beer {
   style: string
   abv: number
   ibu: number
-  og: number
-  fg: number
   srm: number
   readyAt: number
-  /** 1-based day since fermentation started, and the total days until ready. */
-  day: number
-  totalDays: number
 }
 
 export interface BrewMenu {
-  fetchedAt: number
   onTap: Beer[]
   inProgress: Beer[]
 }
@@ -54,7 +45,7 @@ function displayName(recipeName: string) {
     .trim()
 }
 
-function toBeer(batch: BrejasBatch, now: number): Beer {
+function toBeer(batch: BrejasBatch): Beer {
   const readyAt = batch.bottlingDate + CARBONATION_DAYS * DAY_MS
   return {
     id: batch._id,
@@ -62,12 +53,8 @@ function toBeer(batch: BrejasBatch, now: number): Beer {
     style: batch.recipe.style.name,
     abv: batch.recipe.abv,
     ibu: batch.recipe.ibu,
-    og: batch.recipe.og,
-    fg: batch.recipe.fg,
     srm: batch.recipe.color,
     readyAt,
-    day: Math.floor((now - batch.fermentationStartDate) / DAY_MS) + 1,
-    totalDays: Math.ceil((readyAt - batch.fermentationStartDate) / DAY_MS),
   }
 }
 
@@ -78,13 +65,9 @@ export async function fetchBrewMenu(): Promise<BrewMenu> {
   }
   const batches: BrejasBatch[] = await response.json()
   const now = Date.now()
-  const menu: BrewMenu = {
-    fetchedAt: Number(response.headers.get('X-Menu-Fetched-At')),
-    onTap: [],
-    inProgress: [],
-  }
+  const menu: BrewMenu = { onTap: [], inProgress: [] }
   for (const batch of batches) {
-    const beer = toBeer(batch, now)
+    const beer = toBeer(batch)
     if (batch.status === 'Conditioning' && now >= beer.readyAt) {
       menu.onTap.push(beer)
     } else if (batch.status === 'Brewing' || batch.status === 'Fermenting' || batch.status === 'Conditioning') {

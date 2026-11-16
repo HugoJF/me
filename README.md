@@ -24,6 +24,6 @@ The CallAdmin Middleware screenshot is a recreation of its UI with made-up data;
 
 ## Brewing data
 
-- The "In the brewery" card reads `GET https://brejas.hugo.dev.br/api/batches`, Brejas's saved public batch list. That endpoint never calls Brewfather.
+- The "On tap" card (beers on tap, plus a one-line fermenting summary) reads `GET https://brejas.hugo.dev.br/api/batches`, Brejas's saved public batch list. That endpoint never calls Brewfather.
 - The page is static and revalidates once a day, so production makes at most one Brejas call per day.
 - A failed Brejas fetch fails the build or keeps the previous page on revalidation.

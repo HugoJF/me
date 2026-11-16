@@ -49,29 +49,3 @@ body {
   background: var(--page);
   color: var(--ink);
 }
-
-@keyframes rise {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateY(-16px);
-    opacity: 0;
-  }
-}
-
-.bubble {
-  animation: rise 2.6s ease-in infinite;
-  transform-box: fill-box;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bubble {
-    animation: none;
-    opacity: 0.6;
-  }
-}
