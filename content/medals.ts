@@ -12,6 +12,22 @@ export interface Medal {
 export const medals: Medal[] = [
   {
     place: 'Gold',
+    beer: 'Witbier',
+    category: 'Belgian Ale',
+    competition: 'Concurso Estadual AcervA MS',
+    year: 2026,
+    url: 'https://beerawardsplatform.com/concurso-estadual-acerva-ms-2026/results',
+  },
+  {
+    place: 'Silver',
+    beer: 'Munich Helles',
+    category: 'Pale Malty European Lager',
+    competition: 'Concurso Estadual AcervA MS',
+    year: 2026,
+    url: 'https://beerawardsplatform.com/concurso-estadual-acerva-ms-2026/results',
+  },
+  {
+    place: 'Gold',
     beer: 'Vienna Lager',
     category: 'Amber Bitter European Beer',
     competition: 'XIX Concurso Nacional das ACervAs',
